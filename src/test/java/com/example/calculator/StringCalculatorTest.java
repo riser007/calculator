@@ -29,6 +29,12 @@ class StringCalculatorTest {
 		assertEquals(10, calculator.add("1,2,3,4"));
 	}
 
+	@Test
+	void newLinesBetweenNumbersShouldBeHandled() {
+		assertEquals(6, calculator.add("1\n2,3"));
+	}
+
+
 
 
 }
