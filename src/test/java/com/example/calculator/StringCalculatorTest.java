@@ -14,4 +14,15 @@ class StringCalculatorTest {
         assertEquals(0, calculator.add(""));
 	}
 
+	@Test
+	void singleNumberShouldReturnItself() {
+		assertEquals(1, calculator.add("1"));
+	}
+
+	@Test
+	void twoNumbersShouldReturnSum() {
+		assertEquals(6, calculator.add("1,5"));
+	}
+
+
 }
