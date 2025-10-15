@@ -1,5 +1,7 @@
 package com.example.calculator;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Pattern;
 
 public class StringCalculator {
@@ -15,11 +17,22 @@ public class StringCalculator {
     }
 
     String[] parts = numbers.split(delimiter);
+    List<Integer> negatives = new ArrayList<>();
     int sum = 0;
+
     for (String part : parts) {
-        if (!part.isEmpty())
-            sum += Integer.parseInt(part);
+        if (part.isEmpty()) continue;
+        int num = Integer.parseInt(part.trim());
+        if (num < 0) negatives.add(num);
+        sum += num;
     }
+
+    if (!negatives.isEmpty()) {
+        throw new IllegalArgumentException(
+            "negative numbers not allowed: " + negatives.toString().replaceAll("[\\[\\] ]", "")
+        );
+    }
+
     return sum;
 }
 
