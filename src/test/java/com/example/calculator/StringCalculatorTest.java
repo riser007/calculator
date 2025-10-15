@@ -24,5 +24,11 @@ class StringCalculatorTest {
 		assertEquals(6, calculator.add("1,5"));
 	}
 
+	@Test
+	void multipleNumbersShouldReturnSum() {
+		assertEquals(10, calculator.add("1,2,3,4"));
+	}
+
+
 
 }
